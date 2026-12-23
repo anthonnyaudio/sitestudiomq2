@@ -140,7 +140,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="contato" class="cta"><div class="w">
 <p class="tag" style="color:#E2D9E3">CONTATO</p>
 <h2>Marque a primeira reunião.</h2>
-<p class="sub">Preencha o formulário e escolha um horário na agenda. Na reunião, conversamos sobre o projeto e como você quer a mix. Depois, passo o valor final da mix/master.</p>
+<p class="sub">Preencha o formulário e marque um horário. Na reunião, conversamos sobre o projeto e como você quer a mix. Depois, passo o valor final da mix/master.</p>
 <form class="fm" id="reuniao">
 <div id="ff">
 <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
@@ -153,12 +153,14 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div>
 <div class="f"><label for="f-sobre">Sobre o projeto *</label><textarea id="f-sobre" name="sobre_o_projeto" required placeholder="O que é o projeto: single, EP, álbum, ao vivo..."></textarea></div>
 <div class="f"><label for="f-mix">Como você quer a mix</label><textarea id="f-mix" name="como_quer_a_mix" placeholder="Referências (links de músicas), sensação, o que não pode faltar..."></textarea></div>
-<div class="act"><button type="submit" class="btn">Enviar e escolher horário</button></div>
-<p class="hint" id="status" role="status">Suas informações chegam direto ao meu e-mail. Em seguida, você escolhe o horário da reunião.</p>
+<div class="act"><button type="submit" class="btn">Enviar informações</button></div>
+<p class="hint" id="status" role="status">Suas informações chegam direto ao meu e-mail. Em seguida, você marca a reunião.</p>
 </div>
-<div class="next" id="next" hidden>
-<p><b>Informações enviadas.</b> Agora escolha o horário da reunião. Use o mesmo e-mail do formulário.</p>
-<div id="cal"></div>
+<div class="next" id="next" hidden role="status">
+<h3 style="font-size:30px;margin-bottom:8px">Ótimo!</h3>
+<p style="font-size:18px">Agora vamos marcar nossa primeira reunião?</p>
+<div class="act"><a class="btn" href="https://calendar.app.google/C5xKJMN5Say4jhNz8" target="_blank" rel="noopener">Marcar primeira reunião</a></div>
+<p class="hint">Use o mesmo e-mail que você informou no formulário.</p>
 </div>
 </form>
 <div class="row"><a class="btn o" href="mailto:anthonnyp.contato@gmail.com">anthonnyp.contato@gmail.com</a><a class="btn o" href="https://instagram.com/oanthonnypedro" target="_blank" rel="noopener">Instagram @oanthonnypedro</a></div>
@@ -168,31 +170,23 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer><div class="w"><span>ANTHONNY PEDRO</span><span>© 2026 · TODOS OS DIREITOS RESERVADOS</span></div></footer>
 <script>
 (function(){
-/* CONFIGURAÇÃO: preencha estas duas linhas (veja o passo a passo). */
 var KEY='9d5f0c5c-37a7-4aad-8a1c-97c4f80c3103';
-var CAL_EMBED='https://calendar.google.com/calendar/appointments/schedules/AcZssZ2AXoKLPiDim9wrgVqxMJx9QJ218PPgjN9FOGLWP5hvGJj4yNNh64F1j9RCt3ioWzwZ7UdYxZH_?gv=true';
-/* Link de agendamento usado se CAL_EMBED estiver vazio. */
-var CAL_LINK='https://calendar.app.google/C5xKJMN5Say4jhNz8';
 var MAIL='anthonnyp.contato@gmail.com';
 var f=document.getElementById('reuniao');if(!f)return;
 var st=document.getElementById('status'),btn=f.querySelector('button[type=submit]');
 function showNext(){
 document.getElementById('ff').hidden=true;
-var cal=document.getElementById('cal');cal.textContent='';
-if(CAL_EMBED){var i=document.createElement('iframe');i.src=CAL_EMBED;i.title='Agenda para marcar a reunião';i.style.cssText='width:100%;height:640px;border:0;border-radius:12px;background:#fff';cal.appendChild(i);var p=document.createElement('p');p.className='hint';p.appendChild(document.createTextNode('A agenda não carregou? '));var l=document.createElement('a');l.href=CAL_LINK;l.target='_blank';l.rel='noopener';l.textContent='Abra aqui';l.style.cssText='text-decoration:underline;color:#F2F2F2';p.appendChild(l);p.appendChild(document.createTextNode('.'));cal.appendChild(p);}
-else{var a=document.createElement('a');a.className='btn';a.href=CAL_LINK;a.target='_blank';a.rel='noopener';a.textContent='Escolher horário na agenda';cal.appendChild(a);}
 var n=document.getElementById('next');n.hidden=false;
 try{n.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(x){}
 }
 f.addEventListener('submit',function(e){
 e.preventDefault();
-if(KEY.indexOf('COLE_')===0){st.textContent='Formulário ainda não configurado (falta a chave do Web3Forms).';return;}
 btn.disabled=true;btn.textContent='Enviando...';st.textContent='';
 var fd=new FormData(f);fd.append('access_key',KEY);fd.append('subject','Primeira reunião - '+fd.get('nome'));fd.append('from_name','Site Anthonny Pedro');
 fetch('https://api.web3forms.com/submit',{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(j){
 if(j&&j.success){showNext();}else{throw new Error('fail');}
 }).catch(function(){
-btn.disabled=false;btn.textContent='Enviar e escolher horário';
+btn.disabled=false;btn.textContent='Enviar informações';
 st.textContent='Não consegui enviar agora. Tente de novo ou escreva para ';
 var a=document.createElement('a');a.href='mailto:'+MAIL;a.textContent=MAIL;a.style.textDecoration='underline';a.style.color='#F2F2F2';st.appendChild(a);st.appendChild(document.createTextNode('.'));
 });
